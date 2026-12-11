@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { HomeConvictions } from "@/components/home/HomeConvictions";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeLogos } from "@/components/home/HomeLogos";
@@ -10,47 +13,64 @@ import { PreviewBanner } from "@/components/layout/PreviewBanner";
 import { FullWidthImage } from "@/components/ui/FullWidthImage";
 import { StrapiImage } from "@/components/ui/StrapiImage";
 import { ThreeColCards } from "@/components/ui/ThreeColCards";
+import { routing } from "@/i18n/routing";
 import type { Locale } from "@/lib/i18n-paths";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getGlobal, getHome } from "@/lib/strapi";
 import type { LocalePageProps } from "@/type";
 
-export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
-	const { locale } = await params;
-	const [home, global] = await Promise.all([getHome(locale), getGlobal(locale)]);
+export async function generateMetadata({
+  params,
+}: LocalePageProps): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const [home, global] = await Promise.all([
+    getHome(locale),
+    getGlobal(locale),
+  ]);
 
-	return buildPageMetadata(home?.seo, global?.seo, { route: "/", locale: locale as Locale });
+  return buildPageMetadata(home?.seo, global?.seo, {
+    route: "/",
+    locale: locale as Locale,
+  });
 }
 
 export default async function HomePage({ params }: LocalePageProps) {
-	const { locale } = await params;
-	const { isEnabled: isDraft } = await draftMode();
-	const [home, global] = await Promise.all([getHome(locale), getGlobal(locale)]);
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+  const { isEnabled: isDraft } = await draftMode();
+  const [home, global] = await Promise.all([
+    getHome(locale),
+    getGlobal(locale),
+  ]);
 
-	if (!home) {
-		return (
-			<main className="flex min-h-screen items-center justify-center">
-				<p className="text-zinc-500">Home page not published yet. (locale: {locale})</p>
-			</main>
-		);
-	}
+  if (!home) {
+    return (
+      <main className="flex min-h-screen items-center justify-center">
+        <p className="text-zinc-500">
+          Home page not published yet. (locale: {locale})
+        </p>
+      </main>
+    );
+  }
 
-	return (
-		<main>
-			{isDraft && <PreviewBanner />}
-			{home.hero && <HomeHero {...home.hero} />}
-			{home.expertises && <ThreeColCards {...home.expertises} />}
-			{home.fullWidthImage && <FullWidthImage image={home.fullWidthImage} />}
-			{home.quoteSection && <HomeQuote {...home.quoteSection} />}
-			{home.convictions && <HomeConvictions {...home.convictions} />}
-			{home.solutions && <HomeSolutions {...home.solutions} />}
-			{home.testimonials && <HomeTestimonials {...home.testimonials} />}
-			{home.logos && <HomeLogos {...home.logos} />}
-			{global?.teamPhoto && (
-				<section className="overflow-hidden bg-primary lg:px-28">
-					<StrapiImage image={global.teamPhoto} className="w-full" />
-				</section>
-			)}
-		</main>
-	);
+  return (
+    <main>
+      {isDraft && <PreviewBanner />}
+      {home.hero && <HomeHero {...home.hero} />}
+      {home.expertises && <ThreeColCards {...home.expertises} />}
+      {home.fullWidthImage && <FullWidthImage image={home.fullWidthImage} />}
+      {home.quoteSection && <HomeQuote {...home.quoteSection} />}
+      {home.convictions && <HomeConvictions {...home.convictions} />}
+      {home.solutions && <HomeSolutions {...home.solutions} />}
+      {home.testimonials && <HomeTestimonials {...home.testimonials} />}
+      {home.logos && <HomeLogos {...home.logos} />}
+      {global?.teamPhoto && (
+        <section className="overflow-hidden bg-primary lg:px-28">
+          <StrapiImage image={global.teamPhoto} className="w-full" />
+        </section>
+      )}
+    </main>
+  );
 }

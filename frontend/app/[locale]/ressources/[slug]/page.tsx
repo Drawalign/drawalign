@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 
-export const dynamic = "force-dynamic";
-
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { BlockRenderer } from "@/components/BlockRenderer";
 import { PreviewBanner } from "@/components/layout/PreviewBanner";
 import { PageHero } from "@/components/ui/PageHero";
@@ -13,34 +12,44 @@ import { getArticleBySlug, getGlobal } from "@/lib/strapi";
 import type { LocaleSlugPageProps } from "@/type";
 
 export async function generateStaticParams() {
-	return [];
+  return [];
 }
 
-export async function generateMetadata({ params }: LocaleSlugPageProps): Promise<Metadata> {
-	const { locale, slug } = await params;
-	const [article, global] = await Promise.all([
-		getArticleBySlug(slug, { locale }),
-		getGlobal(locale),
-	]);
-	if (!article) return {};
+export async function generateMetadata({
+  params,
+}: LocaleSlugPageProps): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const [article, global] = await Promise.all([
+    getArticleBySlug(slug, { locale }),
+    getGlobal(locale),
+  ]);
+  if (!article) return {};
 
-	const pageSeo = { metaTitle: article.title, metaDescription: null, ogImage: article.coverImage };
-	const pathname = `${resolveLocalizedPathname("/ressources", locale as Locale)}/${slug}`;
-	return buildPageMetadata(pageSeo, global?.seo, { pathname, locale: locale as Locale });
+  const pageSeo = {
+    metaTitle: article.title,
+    metaDescription: null,
+    ogImage: article.coverImage,
+  };
+  const pathname = `${resolveLocalizedPathname("/ressources", locale as Locale)}/${slug}`;
+  return buildPageMetadata(pageSeo, global?.seo, {
+    pathname,
+    locale: locale as Locale,
+  });
 }
 
 export default async function ArticlePage({ params }: LocaleSlugPageProps) {
-	const { locale, slug } = await params;
-	const { isEnabled: isDraft } = await draftMode();
-	const article = await getArticleBySlug(slug, { draft: isDraft, locale });
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const { isEnabled: isDraft } = await draftMode();
+  const article = await getArticleBySlug(slug, { draft: isDraft, locale });
 
-	if (!article) notFound();
+  if (!article) notFound();
 
-	return (
-		<main>
-			{isDraft && <PreviewBanner />}
-			<PageHero title={article.title} />
-			<BlockRenderer blocks={article.content ?? []} />
-		</main>
-	);
+  return (
+    <main>
+      {isDraft && <PreviewBanner />}
+      <PageHero title={article.title} />
+      <BlockRenderer blocks={article.content ?? []} />
+    </main>
+  );
 }

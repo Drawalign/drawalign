@@ -7,7 +7,6 @@ import {
 	resolveLocalizedPathname,
 } from "@/lib/i18n-paths";
 import { getAllPages, getArticles } from "@/lib/strapi";
-import type { ArticleCard, Page } from "@/type";
 
 const STATIC_ROUTES: PathnameKey[] = [
 	"/",
@@ -37,12 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 	// Dynamic pages (page builder) — both locales
 	for (const locale of routing.locales) {
-		let pages: Page[] = [];
-		try {
-			pages = await getAllPages(locale);
-		} catch {
-			// Strapi unavailable during build
-		}
+		const pages = await getAllPages(locale);
 		for (const page of pages) {
 			entries.push({
 				url: absoluteSiteUrl(`${localePrefix(locale)}/${page.slug}`),
@@ -55,12 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 	// Articles — both locales, under the locale's translated "ressources" base path
 	for (const locale of routing.locales) {
-		let articles: ArticleCard[] = [];
-		try {
-			articles = await getArticles(locale);
-		} catch {
-			// Strapi unavailable during build
-		}
+		const articles = await getArticles(locale);
 		const ressourcesBase = resolveLocalizedPathname("/ressources", locale);
 		for (const article of articles) {
 			entries.push({
