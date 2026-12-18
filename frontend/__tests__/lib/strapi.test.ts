@@ -30,7 +30,7 @@ describe("fetchAPI", () => {
 		await fetchAPI("/pages");
 		expect(fetch).toHaveBeenCalledWith(
 			"http://localhost:1337/api/pages?locale=fr",
-			expect.objectContaining({ next: { tags: ["strapi-content"] } }),
+			expect.objectContaining({ next: { revalidate: 3600, tags: ["strapi-content"] } }),
 		);
 	});
 

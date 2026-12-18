@@ -1,7 +1,17 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { NextIntlClientProvider } from "next-intl";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ContactForm } from "@/components/contact/ContactForm";
+import messages from "@/messages/fr.json";
+
+function renderForm() {
+	return render(
+		<NextIntlClientProvider locale="fr" messages={messages}>
+			<ContactForm />
+		</NextIntlClientProvider>,
+	);
+}
 
 async function fillForm(user: ReturnType<typeof userEvent.setup>) {
 	await user.type(screen.getByPlaceholderText("Nom"), "Dupont");
@@ -21,7 +31,7 @@ describe("ContactForm", () => {
 			new Response(JSON.stringify({ success: true }), { status: 200 }),
 		);
 
-		render(<ContactForm />);
+		renderForm();
 		await fillForm(user);
 		await user.click(screen.getByRole("button", { name: /envoyer/i }));
 
@@ -36,12 +46,12 @@ describe("ContactForm", () => {
 			new Response(JSON.stringify({ error: "Une erreur est survenue." }), { status: 500 }),
 		);
 
-		render(<ContactForm />);
+		renderForm();
 		await fillForm(user);
 		await user.click(screen.getByRole("button", { name: /envoyer/i }));
 
 		await waitFor(() => {
-			expect(screen.getByText(/une erreur est survenue/i)).toBeInTheDocument();
+			expect(screen.getByText(/le formulaire de contact n'est pas encore prêt/i)).toBeInTheDocument();
 		});
 	});
 
@@ -54,7 +64,7 @@ describe("ContactForm", () => {
 			}),
 		);
 
-		render(<ContactForm />);
+		renderForm();
 		await fillForm(user);
 		await user.click(screen.getByRole("button", { name: /envoyer/i }));
 

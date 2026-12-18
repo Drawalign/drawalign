@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Figma assests
 /assets
+
+/playwright-report/
+/test-results/
