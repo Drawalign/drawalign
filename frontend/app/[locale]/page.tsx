@@ -56,7 +56,7 @@ export default async function HomePage({ params }: LocalePageProps) {
   }
 
   return (
-    <main>
+    <>
       {isDraft && <PreviewBanner />}
       {home.hero && <HomeHero {...home.hero} />}
       {home.expertises && <ThreeColCards {...home.expertises} />}
@@ -71,6 +71,6 @@ export default async function HomePage({ params }: LocalePageProps) {
           <StrapiImage image={global.teamPhoto} className="w-full" />
         </section>
       )}
-    </main>
+    </>
   );
 }

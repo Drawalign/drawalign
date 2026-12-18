@@ -46,9 +46,9 @@ export default async function PageBySlug({ params }: LocaleSlugPageProps) {
   if (!page) notFound();
 
   return (
-    <main>
+    <>
       {isDraft && <PreviewBanner />}
       <BlockRenderer blocks={page.blocks ?? []} />
-    </main>
+    </>
   );
 }

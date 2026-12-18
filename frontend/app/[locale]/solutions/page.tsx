@@ -44,7 +44,7 @@ export default async function SolutionsPage({ params }: LocalePageProps) {
   }
 
   return (
-    <main>
+    <>
       {page.hero && (
         <PageHero
           eyebrow={page.hero.eyebrow}
@@ -106,6 +106,6 @@ export default async function SolutionsPage({ params }: LocalePageProps) {
         offers={page.pricing_offers ?? []}
         combos={page.pricing_combos ?? []}
       />
-    </main>
+    </>
   );
 }

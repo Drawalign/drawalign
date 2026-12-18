@@ -46,10 +46,10 @@ export default async function ArticlePage({ params }: LocaleSlugPageProps) {
   if (!article) notFound();
 
   return (
-    <main>
+    <>
       {isDraft && <PreviewBanner />}
       <PageHero title={article.title} />
       <BlockRenderer blocks={article.content ?? []} />
-    </main>
+    </>
   );
 }

@@ -37,7 +37,7 @@ export default async function RessourcesPage({ params }: LocalePageProps) {
   }
 
   return (
-    <main>
+    <>
       {page.hero && (
         <PageHero
           eyebrow={page.hero.eyebrow}
@@ -46,6 +46,6 @@ export default async function RessourcesPage({ params }: LocalePageProps) {
         />
       )}
       <ArticleListBlock />
-    </main>
+    </>
   );
 }

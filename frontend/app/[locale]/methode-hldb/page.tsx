@@ -40,7 +40,7 @@ export default async function MethodeHldbPage({ params }: LocalePageProps) {
   }
 
   return (
-    <main>
+    <>
       {page.hero && (
         <PageHero
           eyebrow={page.hero.eyebrow}
@@ -72,9 +72,6 @@ export default async function MethodeHldbPage({ params }: LocalePageProps) {
           maturity_image={page.maturity_image}
         />
       )}
-    </main>
+    </>
   );
-}
-function setaRequestLocale(locale: string) {
-  throw new Error("Function not implemented.");
 }

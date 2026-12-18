@@ -43,7 +43,7 @@ export default async function ExpertisesPage({ params }: LocalePageProps) {
   }
 
   return (
-    <main>
+    <>
       {page.hero && (
         <PageHero
           eyebrow={page.hero.eyebrow}
@@ -87,6 +87,6 @@ export default async function ExpertisesPage({ params }: LocalePageProps) {
           )}
         </>
       )}
-    </main>
+    </>
   );
 }

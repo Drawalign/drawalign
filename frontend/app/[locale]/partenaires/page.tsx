@@ -43,7 +43,7 @@ export default async function PartenairesPage({ params }: LocalePageProps) {
   }
 
   return (
-    <main>
+    <>
       {page.hero && (
         <PageHero
           eyebrow={page.hero.eyebrow}
@@ -83,6 +83,6 @@ export default async function PartenairesPage({ params }: LocalePageProps) {
           />
         </Section>
       )}
-    </main>
+    </>
   );
 }

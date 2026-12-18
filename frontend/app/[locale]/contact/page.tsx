@@ -47,7 +47,7 @@ export default async function ContactPage({ params }: LocalePageProps) {
   }
 
   return (
-    <main>
+    <>
       {page.hero && (
         <PageHero
           eyebrow={page.hero.eyebrow}
@@ -120,6 +120,6 @@ export default async function ContactPage({ params }: LocalePageProps) {
           <StrapiImage image={global.teamPhoto} className="w-full" />
         </section>
       )}
-    </main>
+    </>
   );
 }
