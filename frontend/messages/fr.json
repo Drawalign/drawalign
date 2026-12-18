@@ -4,6 +4,14 @@
 		"description": "La page que vous cherchez n'existe pas.",
 		"back": "Retour à l'accueil"
 	},
+	"cookies": {
+		"title": "Cookies et mesure d'audience",
+		"text": "Nous utilisons des cookies pour mesurer l'audience du site et la performance de nos campagnes publicitaires. Vous pouvez accepter ou refuser, et modifier votre choix à tout moment.",
+		"privacy": "En savoir plus",
+		"accept": "Accepter",
+		"refuse": "Refuser",
+		"settings": "Gérer les cookies"
+	},
 	"preview": {
 		"banner": "Mode aperçu activé",
 		"exit": "Quitter l'aperçu"

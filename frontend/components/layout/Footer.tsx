@@ -9,6 +9,7 @@ import {
 import { SiteLink } from "@/components/ui/SiteLink";
 import { StrapiImage } from "@/components/ui/StrapiImage";
 import type { FooterData, NavItem } from "@/type";
+import { CookieSettingsButton } from "./CookieSettingsButton";
 
 const SOCIAL_ICONS = {
 	twitter: FaXTwitter,
@@ -110,6 +111,7 @@ export function Footer({ footer, siteName, sitemapItems }: Props) {
 										{link.label}
 									</SiteLink>
 								))}
+								<CookieSettingsButton className="block cursor-pointer text-sm text-white transition-colors hover:text-muted-foreground" />
 								{(footer.legalLinks[2] || footer.logo_esf) && (
 									<div className="mt-4 inline-flex flex-col gap-2">
 										{footer.legalLinks[2] && (
